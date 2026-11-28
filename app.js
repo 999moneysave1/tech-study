@@ -4,8 +4,8 @@
 const RENDER_TTS_API = "https://my-tts-api-kebt.onrender.com/speak";
 
 const GITHUB_CONFIG = {
-  owner: "sarfrazdeveloper",
-  repo: "tech-interview-guide",
+  owner: "999moneysave1",
+  repo: "tech-study",
   dataPath: "tech_data.json",
   hindiDataPath: "tech_data_hindi.json",
   voicesPath: "voices_data.json",
