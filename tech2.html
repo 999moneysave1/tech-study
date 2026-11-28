@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Support (L1, L2 & L3) Easy Interview & Technical Guide</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --green: #4ade80;
+      --amber: #facc15;
+      --rose: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Nirmala UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #020617 0%, #1e1b4b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nav-bar a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: 0.2s;
+    }
+
+    .nav-bar a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .search-box {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #020617;
+      color: var(--text);
+      font-size: 0.9rem;
+      width: 240px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 30px 20px 0;
+    }
+
+    section {
+      margin-bottom: 46px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      margin-bottom: 18px;
+      padding-left: 14px;
+      border-left: 4px solid var(--accent);
+      color: #ffffff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #0f172a;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      border-color: #64748b;
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-l1 { background: rgba(74, 222, 128, 0.15); color: var(--green); border: 1px solid rgba(74, 222, 128, 0.4); }
+    .badge-l2 { background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-l3 { background: rgba(251, 113, 133, 0.15); color: var(--rose); border: 1px solid rgba(251, 113, 133, 0.4); }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .qa-box {
+      background: #0f172a;
+      border-left: 3px solid var(--green);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .qa-q {
+      font-weight: 600;
+      color: var(--amber);
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+    }
+
+    .qa-a {
+      color: #f1f5f9;
+      font-size: 0.94rem;
+    }
+
+    .flow-box {
+      background: #020617;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.9rem;
+      color: var(--amber);
+    }
+
+    .slash {
+      color: var(--accent);
+      font-weight: bold;
+      margin: 0 4px;
+    }
+
+    .hindi-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 12px;
+      border-radius: 8px;
+      width: fit-content;
+      transition: 0.2s;
+    }
+
+    .hindi-link:hover {
+      background: rgba(56, 189, 248, 0.22);
+      color: #ffffff;
+    }
+
+    code {
+      background: #020617;
+      color: var(--green);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.88rem;
+    }
+
+    ul.clean-list {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.86rem;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Hindi Popup Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      position: relative;
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+
+    .close-btn {
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 11px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #ffffff;
+      border-color: var(--rose);
+    }
+
+    .modal-section {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .modal-section.customer {
+      border-left-color: var(--rose);
+    }
+
+    .modal-section.interview {
+      border-left-color: var(--amber);
+    }
+
+    .modal-section.steps {
+      border-left-color: var(--green);
+      margin-bottom: 0;
+    }
+
+    .modal-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .modal-section.customer .modal-label { color: var(--rose); }
+    .modal-section.interview .modal-label { color: var(--amber); }
+    .modal-section.steps .modal-label { color: var(--green); }
+
+    .modal-text {
+      color: #f1f5f9;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .modal-steps-list {
+      padding-left: 20px;
+      color: #f1f5f9;
+      font-size: 0.97rem;
+      line-height: 1.75;
+    }
+
+    .modal-steps-list li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💻 IT Support (L1, L2 & L3) – Simple English Guide</h1>
+    <p>Easy-to-read guide covering Support Tiers, Department-Wise Interview Questions & Answers, Step-by-Step Troubleshooting Flows, and Must-Know Commands.</p>
+  </header>
+
+  <nav class="nav-bar">
+    <a href="#tiers">1. L1, L2 & L3 Overview</a>
+    <a href="#departments">2. Department Q&A</a>
+    <a href="#troubleshooting">3. Troubleshooting Steps</a>
+    <a href="#commands">4. Commands & Tools</a>
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search BSOD, VPN, Outlook..." onkeyup="filterCards()" />
+  </nav>
+
+  <div class="container">
+
+    <!-- SECTION 1: SUPPORT TIERS OVERVIEW -->
+    <section id="tiers">
+      <h2 class="section-title">1. Support Tiers: What You Must Remember (No Repetition)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Support Level</th>
+              <th>Main Role (Simple Meaning)</th>
+              <th>Key Things You Must Know</th>
+              <th>When to Pass the Ticket (Escalation)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="searchable">
+              <td><strong>L1 Support</strong><br><span class="badge badge-l1">Frontline</span></td>
+              <td>First person the user talks to. Logs tickets and solves quick, daily issues.</td>
+              <td>Ticketing tools (ServiceNow/Jira), SLA rules, password resets, account unlocks, basic software installs, and printer setup.</td>
+              <td>If the laptop has a hardware fault, OS crash, BSOD, or deep VPN/network error → <strong>Pass to L2</strong>.</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>L2 Support</strong><br><span class="badge badge-l2">Technical</span></td>
+              <td>Fixes complex laptop, OS, hardware, and local network problems.</td>
+              <td>Clean OS install, boot repair, BSOD checks, RAM/SSD tests, VPN/DNS/IP fixes, BitLocker, Group Policy (GPO), and Outlook repair.</td>
+              <td>If the main company server is down, database is broken, or there is a software bug → <strong>Pass to L3</strong>.</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>L3 Support</strong><br><span class="badge badge-l3">Expert</span></td>
+              <td>Handles backend servers, cloud, and major company-wide systems.</td>
+              <td>Windows/Linux servers, Active Directory sync, Azure/AWS cloud, core routers/firewalls, database recovery, and vendor patches.</td>
+              <td>Works directly with Microsoft, Dell, or software vendors for permanent fixes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DEPARTMENT-WISE HANDLING & INTERVIEW Q&A -->
+    <section id="departments">
+      <h2 class="section-title">2. Department-Wise Handling & Interview Questions with Answers</h2>
+      <div class="grid-2">
+
+        <!-- Dept 1 -->
+        <div class="card searchable">
+          <div>
+            <h3>A. Service Desk & Ticketing (ITSM) <span class="badge badge-l1">L1 / L2</span></h3>
+            <p><strong>What you handle:</strong> Creating tickets, setting priority (P1 to P4), following SLA time limits, and writing clear notes before escalating.</p>
+          </div>
+          <div class="qa-box">
+            <div class="qa-q">Q: How do you decide which ticket to solve first when many users call together?</div>
+            <div class="qa-a"><strong>A:</strong> I check business impact first. A P1 issue stopping a whole team or senior manager comes first. Next comes a single user unable to work (P2), and last come normal requests like installing a new app (P3/P4).</div>
+          </div>
+        </div>
+
+        <!-- Dept 2 -->
+        <div class="card searchable">
+          <div>
+            <h3>B. Operating System (Windows / Linux) <span class="badge badge-l2">L2</span></h3>
+            <p><strong>What you handle:</strong> Fresh OS installation, fixing startup loops, updating drivers, and installing Windows security patches.</p>
+          </div>
+          <div class="qa-box">
+            <div class="qa-q">Q: What is the difference between <code>sfc /scannow</code> and <code>DISM</code>?</div>
+            <div class="qa-a"><strong>A:</strong> <code>sfc /scannow</code> finds and fixes broken Windows files using a backup copy stored on the PC. If that backup copy is also broken, <code>DISM</code> downloads fresh files from Windows Update to fix the system image first.</div>
+          </div>
+        </div>
+
+        <!-- Dept 3 -->
+        <div class="card searchable">
+          <div>
+            <h3>C. Networking & VPN Support <span class="badge badge-l2">L2</span></h3>
+            <p><strong>What you handle:</strong> Wi-Fi/LAN drops, IP conflicts, DNS errors, proxy settings, and VPN login or disconnect issues.</p>
+          </div>
+          <div class="qa-box">
+            <div class="qa-q">Q: Wi-Fi is connected and <code>ping 8.8.8.8</code> works, but websites will not open. Why?</div>
+            <div class="qa-a"><strong>A:</strong> The internet is working, so it is a <strong>DNS or Proxy problem</strong>. I will run <code>ipconfig /flushdns</code>, test <code>nslookup google.com</code>, and check browser proxy or VPN settings.</div>
+          </div>
+        </div>
+
+        <!-- Dept 4 -->
+        <div class="card searchable">
+          <div>
+            <h3>D. Active Directory & User Access (IAM) <span class="badge badge-l1">L1 / L2</span></h3>
+            <p><strong>What you handle:</strong> Password resets, unlocking accounts, shared folder permissions, and Group Policy (GPO) updates.</p>
+          </div>
+          <div class="qa-box">
+            <div class="qa-q">Q: A user's account keeps locking every 5 minutes even after you unlock it. How do you fix it?</div>
+            <div class="qa-a"><strong>A:</strong> I check Domain Controller logs for <strong>Event ID 4740</strong> to see which computer is locking it. Usually, an old password is saved in Windows Credential Manager, a mapped drive, or a phone email app on that device.</div>
+          </div>
+        </div>
+
+        <!-- Dept 5 -->
+        <div class="card searchable">
+          <div>
+            <h3>E. Hardware & Laptop Diagnostics <span class="badge badge-l2">L2</span></h3>
+            <p><strong>What you handle:</strong> Testing RAM, SSD/HDD, battery health, overheating fans, docking stations, and tracking IT asset inventory.</p>
+          </div>
+          <div class="qa-box">
+            <div class="qa-q">Q: How do you check if a boot failure is a hardware problem or a Windows problem?</div>
+            <div class="qa-a"><strong>A:</strong> I open <strong>BIOS/UEFI</strong> and run hardware diagnostics. If the SSD is missing in BIOS or shows a hardware error code, it is a hardware fault. If hardware passes all tests, it is a Windows boot issue.</div>
+          </div>
+        </div>
+
+        <!-- Dept 6 -->
+        <div class="card searchable">
+          <div>
+            <h3>F. Outlook & Office 365 Support <span class="badge badge-l1">L1 / L2</span></h3>
+            <p><strong>What you handle:</strong> Outlook crashing, OST/PST file repair, shared mailbox access, and OneDrive sync errors.</p>
+          </div>
+          <div class="qa-box">
+            <div class="qa-q">Q: How do you fix Outlook if it crashes right after opening?</div>
+            <div class="qa-a"><strong>A:</strong> First, I open Outlook in Safe Mode (<code>outlook.exe /safe</code>). If it works there, I disable faulty add-ins. If it still crashes, I repair the data file using <code>SCANPST.EXE</code> or create a new mail profile.</div>
+          </div>
+        </div>
+
+        <!-- Dept 7 -->
+        <div class="card searchable">
+          <div>
+            <h3>G. Endpoint Security & Compliance <span class="badge badge-l2">L2 / L3</span></h3>
+            <p><strong>What you handle:</strong> Virus removal, BitLocker recovery keys, Windows Firewall rules, and missing security updates.</p>
+          </div>
+          <div class="qa-box">
+            <div class="qa-q">Q: A user says they clicked a suspicious phishing link. What is your very first step?</div>
+            <div class="qa-a"><strong>A:</strong> Immediately <strong>disconnect the laptop from Wi-Fi/LAN</strong> so a virus cannot spread to other office PCs. Then boot into Safe Mode, run full antivirus scans, inform the Security team, and reset the user's password.</div>
+          </div>
+        </div>
+
+        <!-- Dept 8 -->
+        <div class="card searchable">
+          <div>
+            <h3>H. Server & Cloud Escalation Basics <span class="badge badge-l3">L3</span></h3>
+            <p><strong>What you handle:</strong> Understanding when an issue affects many users at once due to central servers, DHCP/DNS servers, or cloud outages.</p>
+          </div>
+          <div class="qa-box">
+            <div class="qa-q">Q: 50 users in the same office suddenly cannot connect to the network or shared drives. What do you do?</div>
+            <div class="qa-a"><strong>A:</strong> Since multiple users are affected, it is not a single laptop issue. I check if the local switch, DHCP server, or file server is reachable, log a high-priority ticket, and escalate immediately to L3 Network/Server engineers.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: STEP-BY-STEP TROUBLESHOOTING PLAYBOOKS -->
+    <section id="troubleshooting">
+      <h2 class="section-title">3. Real-Life Troubleshooting Steps (Quick Slash Flow)</h2>
+      <div class="grid-2">
+
+        <div class="card searchable">
+          <div>
+            <h3>1. Windows Clean Installation <span class="badge badge-l2">OS</span></h3>
+            <div class="flow-box">
+              Backup Data & Save BitLocker Key <span class="slash">/</span> Plug Bootable USB <span class="slash">/</span> Set USB First in BIOS <span class="slash">/</span> Select Partition & Install <span class="slash">/</span> Install Drivers & Updates
+            </div>
+            <p>Always save user files and BitLocker key first, boot from a Rufus/Microsoft USB, install Windows cleanly, and load official laptop drivers.</p>
+          </div>
+          <a href="javascript:void(0)" class="hindi-link" onclick="openHindiModal(0)">📖 हिंदी में समझें (Customer Call + Interview Q&A + Steps)</a>
+        </div>
+
+        <div class="card searchable">
+          <div>
+            <h3>2. Linux Installation (Dual Boot / Clean) <span class="badge badge-l2">OS</span></h3>
+            <div class="flow-box">
+              Backup Data <span class="slash">/</span> Create Free Disk Space <span class="slash">/</span> Check Secure Boot in BIOS <span class="slash">/</span> Boot Live USB & Partition (ext4/swap) <span class="slash">/</span> Install & Check GRUB Boot Menu
+            </div>
+            <p>Shrink the Windows drive in Disk Management to make free space, boot the Linux live USB, install on the free space, and verify the boot menu.</p>
+          </div>
+          <a href="javascript:void(0)" class="hindi-link" onclick="openHindiModal(1)">📖 हिंदी में समझें (Customer Call + Interview Q&A + Steps)</a>
+        </div>
+
+        <div class="card searchable">
+          <div>
+            <h3>3. Crashed OS Recovery (Boot Loop) <span class="badge badge-l2">Recovery</span></h3>
+            <div class="flow-box">
+              Unplug USB Devices <span class="slash">/</span> Force Restart 3x for WinRE <span class="slash">/</span> Run Startup Repair <span class="slash">/</span> Try System Restore or sfc /scannow <span class="slash">/</span> Backup & Reinstall OS
+            </div>
+            <p>Enter Windows Recovery (WinRE) by restarting 3 times during boot, try automated Startup Repair or System Restore before doing a full reinstall.</p>
+          </div>
+          <a href="javascript:void(0)" class="hindi-link" onclick="openHindiModal(2)">📖 हिंदी में समझें (Customer Call + Interview Q&A + Steps)</a>
+        </div>
+
+        <div class="card searchable">
+          <div>
+            <h3>4. Driver Install & Rollback <span class="badge badge-l1">L1 / L2</span></h3>
+            <div class="flow-box">
+              Open Device Manager (Check Yellow !) <span class="slash">/</span> Check Exact Laptop Model <span class="slash">/</span> Download from Dell/HP/Lenovo Site <span class="slash">/</span> Install & Restart <span class="slash">/</span> Use Roll Back Driver if Buggy
+            </div>
+            <p>Never use random third-party driver apps. Download directly from the laptop maker's support site using the serial number.</p>
+          </div>
+          <a href="javascript:void(0)" class="hindi-link" onclick="openHindiModal(3)">📖 हिंदी में समझें (Customer Call + Interview Q&A + Steps)</a>
+        </div>
+
+        <div class="card searchable">
+          <div>
+            <h3>5. Blue Screen of Death (BSOD) <span class="badge badge-l2">Critical</span></h3>
+            <div class="flow-box">
+              Note Error Code <span class="slash">/</span> Boot Safe Mode <span class="slash">/</span> Run RAM & SSD Diagnostics <span class="slash">/</span> Uninstall Recent Driver or Update <span class="slash">/</span> Run sfc /scannow & DISM
+            </div>
+            <p>The stop code (like <code>MEMORY_MANAGEMENT</code>) tells you if the crash is from bad RAM, a failing SSD, or a broken driver.</p>
+          </div>
+          <a href="javascript:void(0)" class="hindi-link" onclick="openHindiModal(4)">📖 हिंदी में समझें (Customer Call + Interview Q&A + Steps)</a>
+        </div>
+
+        <div class="card searchable">
+          <div>
+            <h3>6. Slow Laptop Performance <span class="badge badge-l1">L1 / L2</span></h3>
+            <div class="flow-box">
+              Open Task Manager (CPU/RAM/Disk %) <span class="slash">/</span> Disable Heavy Startup Apps <span class="slash">/</span> Run Disk Cleanup & Delete %temp% <span class="slash">/</span> Scan for Malware <span class="slash">/</span> Suggest RAM or SSD Upgrade
+            </div>
+            <p>If Disk usage stays at 100% on an old mechanical hard drive (HDD), upgrading to an SSD is the permanent fix.</p>
+          </div>
+          <a href="javascript:void(0)" class="hindi-link" onclick="openHindiModal(5)">📖 हिंदी में समझें (Customer Call + Interview Q&A + Steps)</a>
+        </div>
+
+        <div class="card searchable">
+          <div>
+            <h3>7. Laptop Not Turning On / No Boot <span class="badge badge-l2">Hardware</span></h3>
+            <div class="flow-box">
+              Check Charger & Power Outlet <span class="slash">/</span> Hold Power Button 30s (Hard Reset) <span class="slash">/</span> Test External Monitor <span class="slash">/</span> Check SSD in BIOS <span class="slash">/</span> Repair Boot or Replace Part
+            </div>
+            <p>A 30-second power drain clears static charge. If lights turn on but the screen is black, test with an external monitor.</p>
+          </div>
+          <a href="javascript:void(0)" class="hindi-link" onclick="openHindiModal(6)">📖 हिंदी में समझें (Customer Call + Interview Q&A + Steps)</a>
+        </div>
+
+        <div class="card searchable">
+          <div>
+            <h3>8. VPN Not Connecting / Dropping <span class="badge badge-l2">Network</span></h3>
+            <div class="flow-box">
+              Check Home Internet Speed <span class="slash">/</span> Check VPN Error Logs <span class="slash">/</span> Verify Password & Security Certificate <span class="slash">/</span> Check Firewall or Proxy Block <span class="slash">/</span> Reinstall VPN Client
+            </div>
+            <p>VPN drops usually happen due to unstable Wi-Fi, an expired user certificate, or strict firewall/antivirus blocking.</p>
+          </div>
+          <a href="javascript:void(0)" class="hindi-link" onclick="openHindiModal(7)">📖 हिंदी में समझें (Customer Call + Interview Q&A + Steps)</a>
+        </div>
+
+        <div class="card searchable">
+          <div>
+            <h3>9. Printer Stuck in Queue / Not Printing <span class="badge badge-l1">L1 / L2</span></h3>
+            <div class="flow-box">
+              Cancel Stuck Print Jobs <span class="slash">/</span> Open services.msc & Stop Print Spooler <span class="slash">/</span> Clear Spool PRINTERS Folder <span class="slash">/</span> Restart Print Spooler <span class="slash">/</span> Print Test Page
+            </div>
+            <p>Clearing stuck files inside <code>C:\Windows\System32\spool\PRINTERS</code> and restarting the Print Spooler service fixes 90% of print freezes.</p>
+          </div>
+          <a href="javascript:void(0)" class="hindi-link" onclick="openHindiModal(8)">📖 हिंदी में समझें (Customer Call + Interview Q&A + Steps)</a>
+        </div>
+
+        <div class="card searchable">
+          <div>
+            <h3>10. Accidental File Deletion / Data Loss <span class="badge badge-l2">Recovery</span></h3>
+            <div class="flow-box">
+              Check Recycle Bin & OneDrive Trash <span class="slash">/</span> Check Folder "Previous Versions" <span class="slash">/</span> Stop Saving New Files on Drive <span class="slash">/</span> Run Recuva or EaseUS <span class="slash">/</span> Restore from Backup
+            </div>
+            <p>Never save new files onto a drive where data was lost, or the deleted data will be overwritten permanently.</p>
+          </div>
+          <a href="javascript:void(0)" class="hindi-link" onclick="openHindiModal(9)">📖 हिंदी में समझें (Customer Call + Interview Q&A + Steps)</a>
+        </div>
+
+        <div class="card searchable">
+          <div>
+            <h3>11. Shared Folder "Access Denied" <span class="badge badge-l1">AD / Access</span></h3>
+            <div class="flow-box">
+              Verify Exact Folder Path <span class="slash">/</span> Check User's AD Security Group <span class="slash">/</span> Check Share & NTFS Permissions <span class="slash">/</span> Run gpupdate /force <span class="slash">/</span> Log Off & Log Back In
+            </div>
+            <p>Windows only applies new Active Directory security group permissions after the user logs off and logs back in.</p>
+          </div>
+          <a href="javascript:void(0)" class="hindi-link" onclick="openHindiModal(10)">📖 हिंदी में समझें (Customer Call + Interview Q&A + Steps)</a>
+        </div>
+
+        <div class="card searchable">
+          <div>
+            <h3>12. Laptop Overheating & Fan Noise <span class="badge badge-l2">Hardware</span></h3>
+            <div class="flow-box">
+              Check Air Vents for Dust <span class="slash">/</span> Check Task Manager for High CPU App <span class="slash">/</span> Clean Internal Fan & Apply New Thermal Paste <span class="slash">/</span> Set Balanced Power Mode <span class="slash">/</span> Check Temperature
+            </div>
+            <p>When a laptop gets too hot, it slows itself down (thermal throttling) to protect the processor from damage.</p>
+          </div>
+          <a href="javascript:void(0)" class="hindi-link" onclick="openHindiModal(11)">📖 हिंदी में समझें (Customer Call + Interview Q&A + Steps)</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: ESSENTIAL COMMANDS & TOOLS -->
+    <section id="commands">
+      <h2 class="section-title">4. Must-Know Commands & Diagnostic Tools</h2>
+      <div class="grid-2">
+        <div class="card searchable">
+          <h3>⌨️ Command Prompt (CMD) Cheat Sheet</h3>
+          <ul class="clean-list">
+            <li><code>ipconfig /all</code> — Shows IP address, MAC address, Gateway, and DNS servers.</li>
+            <li><code>ipconfig /flushdns</code> — Clears old DNS cache when websites fail to load.</li>
+            <li><code>ping 8.8.8.8</code> & <code>tracert google.com</code> — Tests internet connection and finds where packets drop.</li>
+            <li><code>sfc /scannow</code> — Scans and repairs broken Windows system files.</li>
+            <li><code>gpupdate /force</code> — Refreshes company Group Policy settings immediately.</li>
+            <li><code>netstat -ano</code> — Shows active network ports and which app (PID) is using them.</li>
+          </ul>
+        </div>
+
+        <div class="card searchable">
+          <h3>🛠️ Built-in Windows & Support Tools</h3>
+          <ul class="clean-list">
+            <li><code>eventvwr.msc</code> <strong>(Event Viewer)</strong> — Shows error logs for crashes, BSOD, and account lockouts.</li>
+            <li><code>devmgmt.msc</code> <strong>(Device Manager)</strong> — Manage and update hardware drivers.</li>
+            <li><code>diskmgmt.msc</code> <strong>(Disk Management)</strong> — Format drives, shrink partitions, and assign drive letters.</li>
+            <li><code>services.msc</code> <strong>(Services)</strong> — Restart stuck services like Print Spooler or Windows Update.</li>
+            <li><strong>CrystalDiskInfo & Memtest86</strong> — Check SSD/HDD health and test RAM for errors.</li>
+            <li><strong>RDP, AnyDesk, TeamViewer & Quick Assist</strong> — Remote desktop support tools.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      IT Support (L1, L2 & L3) Easy English Technical & Interview Guide
+    </footer>
+
+  </div>
+
+  <!-- HINDI POPUP MODAL -->
+  <div id="hindiModal" class="modal-overlay" onclick="closeModalOnOverlay(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Topic Title</h2>
+        <button class="close-btn" onclick="closeHindiModal()">✕</button>
+      </div>
+
+      <div class="modal-section customer">
+        <span class="modal-label">📞 Real Life में Customer / User क्या बोलता है?</span>
+        <p id="modalCustomer" class="modal-text"></p>
+      </div>
+
+      <div class="modal-section interview">
+        <span class="modal-label">🎯 Interview में कैसा Question आएगा?</span>
+        <p id="modalInterview" class="modal-text"></p>
+      </div>
+
+      <div class="modal-section steps">
+        <span class="modal-label">🛠️ हम क्या-क्या Step फॉलो करते हैं?</span>
+        <ol id="modalSteps" class="modal-steps-list"></ol>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const hindiPlaybooks = [
+      {
+        title: "1. Windows Clean Installation",
+        customer: "“मेरा नया Laptop आया है जिसमें Windows नहीं है” या “मेरा पुराना Windows पूरी तरह खराब हो गया है, नया Fresh Windows डाल दीजिए।”",
+        interview: "Interviewer पूछेगा: “अगर किसी यूज़र के Laptop में Clean Windows Install करना हो, तो डेटा सेफ रखते हुए आप शुरू से अंत तक क्या-क्या स्टेप फॉलो करेंगे?”",
+        steps: [
+          "सबसे पहले यूज़र के Desktop, Documents और Downloads का पूरा Data Backup लेते हैं और BitLocker Recovery Key सेव करते हैं।",
+          "Rufus या Windows Media Creation Tool की मदद से एक Bootable USB Pendrive बनाते हैं।",
+          "Laptop रीस्टार्ट करके BIOS (F2 / F12 / Del) में जाते हैं और Boot Priority में USB को सबसे ऊपर सेट करते हैं।",
+          "Windows Setup खुलने पर पुराना C: Drive Format/Select करके Clean Installation शुरू करते हैं।",
+          "Windows इंस्टॉल होने के बाद Dell/HP/Lenovo की ऑफिशियल साइट से Drivers, Windows Updates और कंपनी के जरूरी Apps इंस्टॉल करते हैं।"
+        ]
+      },
+      {
+        title: "2. Linux Installation (Dual Boot / Clean)",
+        customer: "“मुझे अपने Windows Laptop में साथ में Ubuntu / Linux भी चाहिए डेवलपमेंट काम के लिए, या सिर्फ Linux ही इंस्टॉल करना है।”",
+        interview: "Interviewer पूछेगा: “Windows के साथ Linux Dual Boot करते समय किन बातों का ध्यान रखना चाहिए ताकि Windows का डेटा या Boot खराब न हो?”",
+        steps: [
+          "सबसे पहले पूरे डेटा का Backup लेते हैं ताकि गलती से कोई Drive Format न हो जाए।",
+          "Windows में Disk Management खोलकर किसी Drive को Shrink करते हैं और कम से कम 40–50 GB Unallocated (खाली) स्पेस बनाते हैं।",
+          "Windows में Fast Startup बंद करते हैं और BIOS में Secure Boot की स्थिति चेक करते हैं।",
+          "Bootable Linux USB से बूट करके खाली स्पेस पर Partition (ext4 और Swap) बनाकर Linux इंस्टॉल करते हैं।",
+          "रीस्टार्ट करके चेक करते हैं कि GRUB Boot Menu में Windows और Linux दोनों सही से खुल रहे हैं।"
+        ]
+      },
+      {
+        title: "3. Crashed OS Recovery (Boot Loop)",
+        customer: "“मेरा Laptop चालू होते ही बार-बार रीस्टार्ट हो रहा है (Automatic Repair Loop) और Windows स्क्रीन तक नहीं पहुँच रहा है।”",
+        interview: "Interviewer पूछेगा: “अगर किसी सिस्टम का OS क्रैश हो गया है और Boot Loop में फँसा है, तो बिना डेटा डिलीट किए आप उसे कैसे रिकवर करेंगे?”",
+        steps: [
+          "सबसे पहले Laptop से सारे बाहरी USB डिवाइस (Pendrive, Hard Disk, Printer) हटाते हैं।",
+          "पावर बटन से 3 बार Force Restart करके Windows Recovery Environment (WinRE) स्क्रीन खोलते हैं।",
+          "Troubleshoot → Advanced Options में जाकर पहले Startup Repair और फिर पुराना System Restore Point चलाकर देखते हैं।",
+          "अगर काम न बने तो Command Prompt खोलकर <code>sfc /scannow</code> और <code>bootrec /fixboot</code> चलाते हैं।",
+          "आखिरी विकल्प के तौर पर Live USB से यूज़र का डेटा बैकअप निकालकर नया OS इंस्टॉल करते हैं।"
+        ]
+      },
+      {
+        title: "4. Driver Install & Rollback",
+        customer: "“Windows अपडेट होने के बाद से मेरा Wi-Fi काम नहीं कर रहा / आवाज़ (Audio) नहीं आ रही / स्क्रीन की ब्राइटनेस कम-ज़्यादा नहीं हो रही।”",
+        interview: "Interviewer पूछेगा: “किसी लैपटॉप में Driver की समस्या को कैसे पहचानते हैं, सही Driver कहाँ से डालते हैं, और नया Driver गड़बड़ करे तो क्या करते हैं?”",
+        steps: [
+          "सबसे पहले Device Manager (<code>devmgmt.msc</code>) खोलकर देखते हैं कि किस डिवाइस पर पीला निशान (Yellow !) आ रहा है।",
+          "Laptop का सटीक Model Number या Serial Number चेक करते हैं (कभी भी थर्ड-पार्टी ड्राइवर ऐप्स यूज़ नहीं करते)।",
+          "Dell, HP या Lenovo की ऑफिशियल सपोर्ट वेबसाइट से उस मॉडल का सही Driver डाउनलोड करके इंस्टॉल करते हैं।",
+          "सिस्टम रीस्टार्ट करके Wi-Fi, Audio या Display को चेक करते हैं।",
+          "अगर नया Driver अपडेट होने के बाद दिक्कत आई है, तो Device Manager → Properties → Driver में जाकर <strong>Roll Back Driver</strong> पर क्लिक कर देते हैं।"
+        ]
+      },
+      {
+        title: "5. Blue Screen of Death (BSOD)",
+        customer: "“काम करते-करते अचानक नीली स्क्रीन (Blue Screen) आ जाती है, लिखता है ‘Your PC ran into a problem’ और लैपटॉप रीस्टार्ट हो जाता है।”",
+        interview: "Interviewer पूछेगा: “BSOD आने पर आप रूट कॉज़ (असली वजह) कैसे पता लगाते हैं और इसे कैसे फिक्स करते हैं?”",
+        steps: [
+          "सबसे पहले नीली स्क्रीन पर नीचे लिखा Stop / Error Code नोट करते हैं (जैसे <code>MEMORY_MANAGEMENT</code> या <code>CRITICAL_PROCESS_DIED</code>)।",
+          "सिस्टम को Safe Mode में बूट करते हैं और Event Viewer में जाकर क्रैश के समय का Critical Error लॉग देखते हैं।",
+          "BIOS Diagnostics या Memtest / CrystalDiskInfo से RAM और SSD की हेल्थ चेक करते हैं (कई बार ढीली या खराब RAM से BSOD आता है)।",
+          "अगर हाल ही में कोई नया Driver या Windows Update आया था, तो उसे Uninstall/Rollback करते हैं।",
+          "आखिर में Command Prompt से <code>sfc /scannow</code> और <code>DISM</code> चलाकर करप्ट सिस्टम फाइलें रिपेयर करते हैं।"
+        ]
+      },
+      {
+        title: "6. Slow Laptop Performance",
+        customer: "“मेरा Laptop बहुत ज़्यादा हैंग कर रहा है, कोई भी फाइल या Chrome खुलने में 5 मिनट लग रहे हैं।”",
+        interview: "Interviewer पूछेगा: “एक यूज़र का लैपटॉप बहुत स्लो चल रहा है, आप L1/L2 इंजीनियर के तौर पर स्टेप-बाय-स्टेप क्या चेक करेंगे?”",
+        steps: [
+          "सबसे पहले Task Manager (<code>Ctrl + Shift + Esc</code>) खोलकर CPU, Memory (RAM) और Disk का प्रतिशत चेक करते हैं।",
+          "Startup टैब में जाकर फालतू के Heavy Apps (जैसे Teams, Spotify, Torrent आदि) को Disable करते हैं।",
+          "<code>Win + R</code> दबाकर <code>temp</code>, <code>%temp%</code> और Disk Cleanup से जंक फाइलें साफ करते हैं।",
+          "Windows Defender या Malwarebytes से फुल वायरस स्कैन चलाते हैं।",
+          "अगर Laptop में पुरानी मैकेनिकल Hard Disk (HDD) लगी है और Disk 100% दिख रही है, तो SSD Upgrade का सुझाव देते हैं।"
+        ]
+      },
+      {
+        title: "7. Laptop Not Turning On / No Boot",
+        customer: "“मैं पावर बटन दबा रहा हूँ पर Laptop बिल्कुल ऑन नहीं हो रहा” या “लाइट जल रही है पर स्क्रीन पूरी काली (Black) है।”",
+        interview: "Interviewer पूछेगा: “अगर Laptop चालू नहीं हो रहा है या स्क्रीन पर डिस्प्ले नहीं आ रहा है, तो आप कैसे पता करेंगे कि खराबी Charger, Display, RAM या OS में है?”",
+        steps: [
+          "सबसे पहले चार्जर और पावर सॉकेट चेक करते हैं कि चार्जिंग LED लाइट जल रही है या नहीं।",
+          "चार्जर निकालकर पावर बटन को 30 सेकंड तक दबाए रखते हैं (Hard Reset / Power Drain) ताकि स्टैटिक चार्ज निकल जाए।",
+          "अगर पंखा चल रहा है पर स्क्रीन काली है, तो HDMI केबल से बाहरी मॉनिटर जोड़कर देखते हैं (ताकि पता चले कि लैपटॉप की स्क्रीन खराब है या मदरबोर्ड)।",
+          "ऑन होते ही F2/F12 दबाकर BIOS खोलते हैं और चेक करते हैं कि BIOS में RAM और SSD दिखाई दे रही है या नहीं।",
+          "अगर SSD BIOS में दिख रही है पर Windows नहीं खुल रहा, तो Startup Repair या OS Reinstall करते हैं; नहीं दिख रही तो Hardware टीम को भेजते हैं।"
+        ]
+      },
+      {
+        title: "8. VPN Not Connecting / Dropping",
+        customer: "“मैं घर से काम (WFH) कर रहा हूँ, मेरा इंटरनेट तो चल रहा है पर ऑफिस का VPN कनेक्ट नहीं हो रहा या हर 10 मिनट में कट जाता है।”",
+        interview: "Interviewer पूछेगा: “यूज़र का सामान्य इंटरनेट चल रहा है लेकिन VPN कनेक्ट नहीं हो रहा या बार-बार डिस्कनेक्ट हो रहा है, कैसे ट्रबलशूट करेंगे?”",
+        steps: [
+          "सबसे पहले यूज़र के घर के Wi-Fi की स्पीड और <code>ping 8.8.8.8 -t</code> चलाकर चेक करते हैं कि पैकेट ड्रॉप तो नहीं हो रहा।",
+          "VPN Client (Cisco AnyConnect / GlobalProtect / FortiClient) का सटीक Error Message या Log देखते हैं।",
+          "चेक करते हैं कि यूज़र का पासवर्ड एक्सपायर तो नहीं हुआ या लैपटॉप का Security Certificate पुराना तो नहीं हो गया।",
+          "<code>ipconfig /flushdns</code> चलाते हैं और देखते हैं कि कोई एंटीवायरस, Firewall या Proxy VPN को ब्लॉक तो नहीं कर रहा।",
+          "अगर फिर भी काम न करे तो VPN Adapter रीसेट या VPN Client को Reinstall करते हैं।"
+        ]
+      },
+      {
+        title: "9. Printer Stuck in Queue / Not Printing",
+        customer: "“मैंने 10 बार प्रिंट कमांड दे दी है, प्रिंटर में पेपर भी है और लाइट भी जल रही है, पर प्रिंट बाहर नहीं आ रहा।”",
+        interview: "Interviewer पूछेगा: “प्रिंटर की कतार (Print Queue) में डॉक्यूमेंट अटक गया है और कैंसिल भी नहीं हो रहा, आप इसे कैसे ठीक करेंगे?”",
+        steps: [
+          "सबसे पहले प्रिंटर के आइकन पर क्लिक करके सारे अटके हुए Print Jobs को Cancel करने की कोशिश करते हैं।",
+          "<code>Win + R</code> दबाकर <code>services.msc</code> खोलते हैं और <strong>Print Spooler</strong> सर्विस को Stop करते हैं।",
+          "<code>C:\Windows\System32\spool\PRINTERS</code> फोल्डर खोलकर उसके अंदर की सारी अटकी हुई फाइलें डिलीट करते हैं।",
+          "वापस <code>services.msc</code> में जाकर <strong>Print Spooler</strong> को Start करते हैं।",
+          "प्रिंटर की USB/IP कनेक्टिविटी चेक करके एक Test Page प्रिंट निकालकर कन्फर्म करते हैं।"
+        ]
+      },
+      {
+        title: "10. Accidental File Deletion / Data Loss",
+        customer: "“गलती से मुझसे जरूरी Excel फाइल Shift+Delete हो गई है” या “मेरा फोल्डर खाली दिख रहा है, प्लीज़ डेटा वापस ला दीजिए।”",
+        interview: "Interviewer पूछेगा: “अगर यूज़र से कोई जरूरी फाइल परमानेंट डिलीट हो जाए, तो डेटा रिकवर करने के लिए आप क्या-क्या तरीके अपनाएंगे?”",
+        steps: [
+          "सबसे पहले Recycle Bin और OneDrive / Google Drive के Trash (Bin) फोल्डर में फाइल ढूँढते हैं।",
+          "जिस फोल्डर में फाइल थी, उस पर Right-Click → Properties → <strong>Previous Versions</strong> (Shadow Copies) चेक करते हैं।",
+          "यूज़र को तुरंत हिदायत देते हैं कि उस ड्राइव में कोई नई फाइल सेव या डाउनलोड न करें (वरना पुराना डेटा ओवरराइट हो जाएगा)।",
+          "Recuva या EaseUS Data Recovery टूल चलाकर डिलीट हुई फाइल को किसी दूसरी ड्राइव या USB में रिकवर करते हैं।",
+          "अगर कंपनी का सर्वर या क्लाउड बैकअप चालू है, तो IT Backup से फाइल रिस्टोर करते हैं।"
+        ]
+      },
+      {
+        title: "11. Shared Folder 'Access Denied'",
+        customer: "“मुझे मेरी टीम के Shared Folder का लिंक मिला है, पर खोलने पर ‘Access Denied’ या ‘You do not have permission’ लिखकर आ रहा है।”",
+        interview: "Interviewer पूछेगा: “आपने यूज़र को Active Directory में सही Security Group में जोड़ दिया है, फिर भी उसे Shared Folder का एक्सेस नहीं मिल रहा—क्यों और कैसे ठीक करेंगे?”",
+        steps: [
+          "सबसे पहले चेक करते हैं कि यूज़र सही नेटवर्क पाथ (जैसे <code>\\ServerName\Sales</code>) खोल रहा है और VPN से जुड़ा है।",
+          "Active Directory में जाकर यूज़र की ID चेक करते हैं कि वह सही Security Group का मेंबर है या नहीं।",
+          "फोल्डर पर Share Permission और NTFS Security Permission दोनों की जाँच करते हैं।",
+          "यूज़र के लैपटॉप पर Command Prompt में <code>gpupdate /force</code> चलाते हैं।",
+          "सबसे जरूरी स्टेप: यूज़र से सिस्टम को <strong>Log Off (Sign Out)</strong> करके दोबारा Login करवाते हैं, क्योंकि नया AD ग्रुप एक्सेस री-लॉगिन के बाद ही लागू होता है।"
+        ]
+      },
+      {
+        title: "12. Laptop Overheating & Fan Noise",
+        customer: "“मेरा Laptop बहुत ज़्यादा गर्म हो रहा है, पंखा तेज़ आवाज़ कर रहा है और गर्म होते ही लैपटॉप बहुत स्लो या बंद हो जाता है।”",
+        interview: "Interviewer पूछेगा: “लैपटॉप के ओवरहीट होने पर परफॉर्मेंस क्यों गिर जाती है (Thermal Throttling) और आप इसे कैसे फिक्स करते हैं?”",
+        steps: [
+          "सबसे पहले चेक करते हैं कि यूज़र लैपटॉप को बिस्तर या तकिये पर रखकर तो नहीं चला रहा जिससे एयर वेंट्स ब्लॉक हो रहे हों।",
+          "Task Manager में देखते हैं कि कोई बैकग्राउंड ऐप या वायरस CPU को लगातार 90–100% पर तो नहीं चला रहा।",
+          "अगर लैपटॉप पुराना है, तो बैक कवर खोलकर ब्लोअर/ब्रश से पंखे (Cooling Fan) और वेंट्स की धूल साफ करते हैं।",
+          "प्रोसेसर और हीटसिंक के बीच सूख चुके पुराने Thermal Paste को साफ करके नया Thermal Paste लगाते हैं।",
+          "Windows Power Plan को Balanced पर सेट करके तापमान और स्पीड सामान्य होने की पुष्टि करते हैं।"
+        ]
+      }
+    ];
+
+    function openHindiModal(index) {
+      const data = hindiPlaybooks[index];
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalCustomer').innerText = data.customer;
+      document.getElementById('modalInterview').innerHTML = data.interview;
+
+      const stepsList = document.getElementById('modalSteps');
+      stepsList.innerHTML = '';
+      data.steps.forEach(step => {
+        const li = document.createElement('li');
+        li.innerHTML = step;
+        stepsList.appendChild(li);
+      });
+
+      document.getElementById('hindiModal').classList.add('active');
+    }
+
+    function closeHindiModal() {
+      document.getElementById('hindiModal').classList.remove('active');
+    }
+
+    function closeModalOnOverlay(event) {
+      if (event.target.id === 'hindiModal') {
+        closeHindiModal();
+      }
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeHindiModal();
+      }
+    });
+
+    function filterCards() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const items = document.querySelectorAll('.searchable');
+
+      items.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        if (text.includes(query)) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

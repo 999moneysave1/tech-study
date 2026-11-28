@@ -1,0 +1,141 @@
+:root {
+  --primary-color: #0d6efd;
+  --text-dark: #212529;
+  --question-color: #dc3545;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+  background-color: #f1f5f9;
+  margin: 0;
+  padding: 12px;
+}
+
+.top-toolbar {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+#accordionSearch {
+  width: 100%;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1.5px solid #cbd5e1;
+  margin-bottom: 12px;
+}
+
+.accordion-item {
+  border: 1px solid #cbd5e1;
+  margin-bottom: 8px;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.accordion-item.is-read {
+  border-left: 5px solid #10b981 !important;
+}
+
+.accordion-button {
+  font-weight: 700;
+  color: var(--question-color) !important;
+  background-color: #ffffff;
+  padding: 0.9rem 1rem;
+  font-size: 0.98rem;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #fff5f5;
+}
+
+.accordion-body {
+  background-color: #ffffff;
+  line-height: 1.8;
+  font-size: 0.96rem;
+  padding: 1rem;
+}
+
+.audio-bar {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Live Spoken Word Highlighting (Both English & Hindi) */
+.tts-word {
+  transition: background-color 0.12s ease, color 0.12s ease;
+  border-radius: 4px;
+  padding: 0 1px;
+}
+
+.tts-word.word-active {
+  background-color: #fef08a !important;
+  color: #b91c1c !important;
+  font-weight: 700 !important;
+  border-bottom: 2.5px solid #dc2626;
+  box-shadow: 0 1px 3px rgba(220, 38, 38, 0.25);
+}
+
+/* Underline & Circle Revision Styles */
+.rev-mark {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.mark-normal {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: #2563eb;
+}
+.mark-thick {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 3px;
+  text-decoration-color: #ea580c;
+  background-color: rgba(254, 215, 170, 0.35);
+  border-radius: 2px;
+}
+.mark-circle {
+  border: 2px solid #dc2626;
+  border-radius: 9999px;
+  padding: 1px 6px;
+  background-color: rgba(254, 226, 226, 0.35);
+}
+
+.issue-link {
+  color: #0d6efd;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.issue-link:hover {
+  color: #084298;
+}
+
+/* Floating Selection Toolbar */
+#selectionToolbar {
+  position: fixed;
+  z-index: 9999;
+  background: #0f172a;
+  color: #fff;
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  gap: 6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+#selectionToolbar.d-none {
+  display: none !important;
+}
