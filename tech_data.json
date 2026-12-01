@@ -749,7 +749,7 @@
      {
   "id": "q_106",
   "question": "85. Login Token (GitHub PAT)",
-  "answer": "Never paste your GitHub Personal Access Token directly into JSON files or public repositories. Instead, click <b>⚙️ GitHub Token</b> in the top toolbar to save your token securely in browser <code>localStorage</code> (<code>gh_pat_token</code>), and revoke any token that was exposed."
+  "answer": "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"
 }
   ],
   "issues": {
