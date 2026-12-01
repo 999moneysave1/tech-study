@@ -10,6 +10,7 @@ body {
   background-color: #f1f5f9;
   margin: 0;
   padding: 12px;
+  overflow-x: hidden;
 }
 
 .top-toolbar {
@@ -19,6 +20,18 @@ body {
   padding: 10px 14px;
   margin-bottom: 12px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-toolbar > .toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 #accordionSearch {
@@ -60,16 +73,25 @@ body {
   padding: 1rem;
 }
 
+.card-action-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
 .audio-bar {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
-  padding: 10px 12px;
-  margin-bottom: 12px;
+  padding: 8px 10px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  flex: 1 1 auto;
 }
 
 /* Live Spoken Word Highlighting (Both English & Hindi) */
@@ -140,17 +162,621 @@ body {
   display: none !important;
 }
 
-
+/* Sleek Floating Mobile Tooltip */
+#mobileTooltip {
+  position: fixed;
+  z-index: 10600;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  border: 1px solid #38bdf8;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+#mobileTooltip.d-none {
+  display: none !important;
+}
 
 /* ============================================================
-   MOBILE (< 576px): SINGLE ROW + ICON ONLY + ANSWER ALIGNMENT
+   BELOW 576px: ICON-ONLY + SINGLE LINE ROW + TOOLTIP
    ============================================================ */
 @media (max-width: 575.98px) {
   body {
     padding: 6px;
   }
 
-  /* टॉप टूलबार: सब एक ही लाइन में */
+  .top-toolbar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    padding: 6px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .top-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .top-toolbar > .toolbar-group {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+    width: auto !important;
+    flex: 0 0 auto;
+  }
+
+  #voiceSelector,
+  #speedSelector {
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    height: 30px !important;
+    padding: 2px 18px 2px 4px !important;
+    font-size: 0.72rem !important;
+    text-align: center !important;
+    text-align-last: center !important;
+  }
+
+  /* Hide text labels below 576px, keep crisp icons */
+  .top-toolbar .btn-label,
+  .card-action-strip .btn-label,
+  #issueAudioBar .btn-label {
+    display: none !important;
+  }
+
+  .top-toolbar .btn-icon,
+  .card-action-strip .btn-icon,
+  #issueAudioBar .btn-icon {
+    font-size: 0.92rem !important;
+    line-height: 1 !important;
+    display: inline-block;
+  }
+
+  .top-toolbar .btn,
+  .top-toolbar label.btn,
+  .top-toolbar .badge {
+    flex: 0 0 auto !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 7px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+  }
+
+  /* Question action bar + Mark Read button in ONE single horizontal row */
+  .card-action-strip {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    margin-bottom: 10px !important;
+    padding: 4px !important;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .card-action-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card-action-strip > .audio-bar-wrap {
+    flex: 0 0 auto !important;
+    width: auto !important;
+  }
+
+  .audio-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  .audio-bar .btn-group {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    margin: 0 !important;
+    gap: 4px;
+  }
+
+  .audio-bar .btn,
+  .audio-bar label.btn,
+  .card-action-strip > .mark-read-btn {
+    flex: 0 0 auto !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 6px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Text align justify & last-center */
+  [contenteditable="true"],
+  .accordion-body,
+  .accordion-button,
+  #accordionSearch,
+  .modal-body,
+  #issueContent {
+    text-align: justify !important;
+    text-align-last: center !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 360px) {
+  body {
+    padding: 4px;
+  }
+
+  #voiceSelector,
+  #speedSelector {
+    width: 56px !important;
+    min-width: 56px !important;
+    max-width: 56px !important;
+    font-size: 0.68rem !important;
+  }
+
+  .top-toolbar .btn,
+  .top-toolbar label.btn,
+  .top-toolbar .badge {
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+  }
+
+  .audio-bar .btn,
+  .audio-bar label.btn,
+  .card-action-strip > .mark-read-btn {
+    width: 25px !important;
+    min-width: 25px !important;
+    height: 25px !important;
+  }
+
+  .top-toolbar .btn-icon,
+  .card-action-strip .btn-icon,
+  #issueAudioBar .btn-icon {
+    font-size: 0.82rem !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  body {
+    padding: 6px;
+  }
+
+  .top-toolbar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    padding: 6px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .top-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .top-toolbar > div,
+  .top-toolbar > .toolbar-group {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    width: auto !important;
+    flex: 0 0 auto;
+  }
+
+  #voiceSelector {
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    height: 28px !important;
+    padding: 2px 14px 2px 4px !important;
+    background-position: right 3px center !important;
+    background-size: 9px 8px !important;
+    font-size: 0.7rem !important;
+    text-align: left !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #speedSelector {
+    width: 54px !important;
+    min-width: 54px !important;
+    max-width: 54px !important;
+    height: 28px !important;
+    padding: 2px 14px 2px 4px !important;
+    background-position: right 3px center !important;
+    background-size: 9px 8px !important;
+    font-size: 0.7rem !important;
+    text-align: left !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Hide text labels below 576px, keep crisp icons */
+  .top-toolbar .btn-label,
+  .card-action-strip .btn-label,
+  #issueAudioBar .btn-label {
+    display: none !important;
+  }
+
+  .top-toolbar .btn-icon,
+  .card-action-strip .btn-icon,
+  #issueAudioBar .btn-icon {
+    font-size: 0.88rem !important;
+    line-height: 1 !important;
+    display: inline-block;
+  }
+
+  .top-toolbar .btn,
+  .top-toolbar label.btn,
+  .top-toolbar .badge {
+    flex: 0 0 auto !important;
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+  }
+
+  /* Question action bar + Mark Read button in ONE single horizontal row */
+  .card-action-strip {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    margin-bottom: 10px !important;
+    padding: 4px !important;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .card-action-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card-action-strip > .audio-bar-wrap {
+    flex: 0 0 auto !important;
+    width: auto !important;
+  }
+
+  .audio-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  .audio-bar .btn-group {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    margin: 0 !important;
+    gap: 4px;
+  }
+
+  .audio-bar .btn,
+  .audio-bar label.btn,
+  .card-action-strip > .mark-read-btn {
+    flex: 0 0 auto !important;
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Text align justify & last-center */
+  [contenteditable="true"],
+  .accordion-body,
+  .accordion-button,
+  #accordionSearch,
+  .modal-body,
+  #issueContent {
+    text-align: justify !important;
+    text-align-last: center !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 360px) {
+  body {
+    padding: 4px;
+  }
+
+  #voiceSelector {
+    width: 58px !important;
+    min-width: 58px !important;
+    max-width: 58px !important;
+    font-size: 0.66rem !important;
+  }
+
+  #speedSelector {
+    width: 50px !important;
+    min-width: 50px !important;
+    max-width: 50px !important;
+    font-size: 0.66rem !important;
+  }
+
+  .top-toolbar .btn,
+  .top-toolbar label.btn,
+  .top-toolbar .badge,
+  .audio-bar .btn,
+  .audio-bar label.btn,
+  .card-action-strip > .mark-read-btn {
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+  }
+
+  .top-toolbar .btn-icon,
+  .card-action-strip .btn-icon,
+  #issueAudioBar .btn-icon {
+    font-size: 0.8rem !important;
+  }
+}
+
+:root {
+  --primary-color: #0d6efd;
+  --text-dark: #212529;
+  --question-color: #dc3545;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+  background-color: #f1f5f9;
+  margin: 0;
+  padding: 12px;
+  overflow-x: hidden;
+}
+
+.top-toolbar {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-toolbar > .toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#accordionSearch {
+  width: 100%;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1.5px solid #cbd5e1;
+  margin-bottom: 12px;
+}
+
+.accordion-item {
+  border: 1px solid #cbd5e1;
+  margin-bottom: 8px;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.accordion-item.is-read {
+  border-left: 5px solid #10b981 !important;
+}
+
+.accordion-button {
+  font-weight: 700;
+  color: var(--question-color) !important;
+  background-color: #ffffff;
+  padding: 0.9rem 1rem;
+  font-size: 0.98rem;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #fff5f5;
+}
+
+.accordion-body {
+  background-color: #ffffff;
+  line-height: 1.8;
+  font-size: 0.96rem;
+  padding: 1rem;
+}
+
+.card-action-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.audio-bar {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+
+/* Live Spoken Word Highlighting (Both English & Hindi) */
+.tts-word {
+  transition: background-color 0.12s ease, color 0.12s ease;
+  border-radius: 4px;
+  padding: 0 1px;
+}
+
+.tts-word.word-active {
+  background-color: #fef08a !important;
+  color: #b91c1c !important;
+  font-weight: 700 !important;
+  border-bottom: 2.5px solid #dc2626;
+  box-shadow: 0 1px 3px rgba(220, 38, 38, 0.25);
+}
+
+/* Underline & Circle Revision Styles */
+.rev-mark {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.mark-normal {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: #2563eb;
+}
+.mark-thick {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 3px;
+  text-decoration-color: #ea580c;
+  background-color: rgba(254, 215, 170, 0.35);
+  border-radius: 2px;
+}
+.mark-circle {
+  border: 2px solid #dc2626;
+  border-radius: 9999px;
+  padding: 1px 6px;
+  background-color: rgba(254, 226, 226, 0.35);
+}
+
+.issue-link {
+  color: #0d6efd;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.issue-link:hover {
+  color: #084298;
+}
+
+/* Floating Selection Toolbar */
+#selectionToolbar {
+  position: fixed;
+  z-index: 9999;
+  background: #0f172a;
+  color: #fff;
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  gap: 6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+#selectionToolbar.d-none {
+  display: none !important;
+}
+
+/* Sleek Floating Mobile Tooltip */
+#mobileTooltip {
+  position: fixed;
+  z-index: 10600;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  border: 1px solid #38bdf8;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+#mobileTooltip.d-none {
+  display: none !important;
+}
+
+/* ============================================================
+   BELOW 576px: ICON-ONLY + SINGLE LINE ROW + TOOLTIP
+   ============================================================ */
+@media (max-width: 575.98px) {
+  body {
+    padding: 6px;
+  }
+
   .top-toolbar {
     display: flex !important;
     flex-direction: row !important;
@@ -180,35 +806,27 @@ body {
     flex: 0 0 auto !important;
   }
 
-  /* Dropdowns: कॉम्पैक्ट आइकॉन/शॉर्ट व्यू */
   #voiceSelector,
   #speedSelector {
-    width: 58px !important;
-    min-width: 58px !important;
-    max-width: 58px !important;
+    width: 62px !important;
+    min-width: 62px !important;
+    max-width: 62px !important;
     height: 30px !important;
-    padding: 2px 14px 2px 5px !important;
+    padding: 2px 16px 2px 4px !important;
     font-size: 0.72rem !important;
     line-height: 1 !important;
+    text-align: center !important;
+    text-align-last: center !important;
     flex: 0 0 auto !important;
   }
 
-  /* टेक्स्ट लेबल छिपाएं, सिर्फ आइकॉन दिखें */
+  /* Hide text labels below 576px, keep crisp icons visible */
   .top-toolbar .btn-label,
   .card-action-strip .btn-label,
   #issueAudioBar .btn-label {
     display: none !important;
   }
 
-  .top-toolbar .btn-icon,
-  .card-action-strip .btn-icon,
-  #issueAudioBar .btn-icon {
-    font-size: 0.95rem !important;
-    line-height: 1 !important;
-    margin: 0 !important;
-  }
-
-  /* टॉप बार के सभी बटन व बैज: एक समान वर्ग आकार */
   .top-toolbar .btn,
   .top-toolbar label.btn,
   .top-toolbar .badge {
@@ -223,21 +841,22 @@ body {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    font-size: 0 !important; /* बिना .btn-label वाले टेक्स्ट को भी छिपाने के लिए */
+    font-size: 0.95rem !important;
+    line-height: 1 !important;
     cursor: pointer;
   }
 
-  .top-toolbar .btn > .btn-icon,
-  .top-toolbar label.btn > .btn-icon,
-  .top-toolbar .badge > .btn-icon,
-  .card-action-strip .btn > .btn-icon,
-  .card-action-strip label.btn > .btn-icon,
-  #issueAudioBar .btn > .btn-icon,
-  #issueAudioBar label.btn > .btn-icon {
+  .top-toolbar .btn-icon,
+  .card-action-strip .btn-icon,
+  #issueAudioBar .btn-icon {
     font-size: 0.95rem !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
 
-  /* कार्ड के अंदर की एक्शन बार + Mark Read: एक ही लाइन में */
+  /* Question action bar + Mark Read button in ONE single horizontal row */
   .card-action-strip {
     display: flex !important;
     flex-direction: row !important;
@@ -307,10 +926,11 @@ body {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    font-size: 0 !important;
+    font-size: 0.9rem !important;
+    line-height: 1 !important;
   }
 
-  /* सभी Answer सेक्शन: Justify + Last Line Center */
+  /* Answer alignment: justify & last line center */
   [contenteditable="true"],
   .accordion-body > div:last-child,
   #issueContent {
@@ -328,9 +948,9 @@ body {
 
   #voiceSelector,
   #speedSelector {
-    width: 52px !important;
-    min-width: 52px !important;
-    max-width: 52px !important;
+    width: 54px !important;
+    min-width: 54px !important;
+    max-width: 54px !important;
     font-size: 0.68rem !important;
   }
 
@@ -341,6 +961,7 @@ body {
     min-width: 26px !important;
     max-width: 26px !important;
     height: 26px !important;
+    font-size: 0.85rem !important;
   }
 
   .audio-bar .btn,
@@ -350,5 +971,12 @@ body {
     min-width: 25px !important;
     max-width: 25px !important;
     height: 25px !important;
+    font-size: 0.82rem !important;
+  }
+
+  .top-toolbar .btn-icon,
+  .card-action-strip .btn-icon,
+  #issueAudioBar .btn-icon {
+    font-size: 0.84rem !important;
   }
 }
