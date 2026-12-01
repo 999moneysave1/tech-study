@@ -139,3 +139,216 @@ body {
 #selectionToolbar.d-none {
   display: none !important;
 }
+
+
+
+/* ============================================================
+   MOBILE (< 576px): SINGLE ROW + ICON ONLY + ANSWER ALIGNMENT
+   ============================================================ */
+@media (max-width: 575.98px) {
+  body {
+    padding: 6px;
+  }
+
+  /* टॉप टूलबार: सब एक ही लाइन में */
+  .top-toolbar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    padding: 6px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+    scrollbar-width: none;
+  }
+
+  .top-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .top-toolbar > div,
+  .top-toolbar > .toolbar-group {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* Dropdowns: कॉम्पैक्ट आइकॉन/शॉर्ट व्यू */
+  #voiceSelector,
+  #speedSelector {
+    width: 58px !important;
+    min-width: 58px !important;
+    max-width: 58px !important;
+    height: 30px !important;
+    padding: 2px 14px 2px 5px !important;
+    font-size: 0.72rem !important;
+    line-height: 1 !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* टेक्स्ट लेबल छिपाएं, सिर्फ आइकॉन दिखें */
+  .top-toolbar .btn-label,
+  .card-action-strip .btn-label,
+  #issueAudioBar .btn-label {
+    display: none !important;
+  }
+
+  .top-toolbar .btn-icon,
+  .card-action-strip .btn-icon,
+  #issueAudioBar .btn-icon {
+    font-size: 0.95rem !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+  }
+
+  /* टॉप बार के सभी बटन व बैज: एक समान वर्ग आकार */
+  .top-toolbar .btn,
+  .top-toolbar label.btn,
+  .top-toolbar .badge {
+    flex: 0 0 auto !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    max-width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 7px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0 !important; /* बिना .btn-label वाले टेक्स्ट को भी छिपाने के लिए */
+    cursor: pointer;
+  }
+
+  .top-toolbar .btn > .btn-icon,
+  .top-toolbar label.btn > .btn-icon,
+  .top-toolbar .badge > .btn-icon,
+  .card-action-strip .btn > .btn-icon,
+  .card-action-strip label.btn > .btn-icon,
+  #issueAudioBar .btn > .btn-icon,
+  #issueAudioBar label.btn > .btn-icon {
+    font-size: 0.95rem !important;
+  }
+
+  /* कार्ड के अंदर की एक्शन बार + Mark Read: एक ही लाइन में */
+  .card-action-strip {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    margin-bottom: 10px !important;
+    padding: 5px 6px !important;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+    scrollbar-width: none;
+  }
+
+  .card-action-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card-action-strip > .audio-bar-wrap {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+  }
+
+  .audio-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  .audio-bar .btn-group {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    margin: 0 !important;
+    gap: 4px !important;
+    flex: 0 0 auto !important;
+  }
+
+  .audio-bar .btn,
+  .audio-bar label.btn,
+  .card-action-strip > .mark-read-btn {
+    flex: 0 0 auto !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 6px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0 !important;
+  }
+
+  /* सभी Answer सेक्शन: Justify + Last Line Center */
+  [contenteditable="true"],
+  .accordion-body > div:last-child,
+  #issueContent {
+    text-align: justify !important;
+    text-align-last: center !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 360px) {
+  body {
+    padding: 4px;
+  }
+
+  #voiceSelector,
+  #speedSelector {
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+    font-size: 0.68rem !important;
+  }
+
+  .top-toolbar .btn,
+  .top-toolbar label.btn,
+  .top-toolbar .badge {
+    width: 26px !important;
+    min-width: 26px !important;
+    max-width: 26px !important;
+    height: 26px !important;
+  }
+
+  .audio-bar .btn,
+  .audio-bar label.btn,
+  .card-action-strip > .mark-read-btn {
+    width: 25px !important;
+    min-width: 25px !important;
+    max-width: 25px !important;
+    height: 25px !important;
+  }
+}
